@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tennessee Home Buying Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#FAF7F2;
+  --warm-white:#FFFDF9;
+  --charcoal:#1C1917;
+  --mid:#57534E;
+  --muted:#A8A29E;
+  --border:#E7E2DA;
+  --border2:#D4CEC5;
+  --teal:#0F766E;
+  --teal-light:#CCFBF1;
+  --teal-mid:#14B8A6;
+  --amber:#92400E;
+  --amber-light:#FEF3C7;
+  --amber-mid:#D97706;
+  --blue:#1D4ED8;
+  --blue-light:#DBEAFE;
+  --green:#166534;
+  --green-light:#DCFCE7;
+  --rose:#9F1239;
+  --rose-light:#FFE4E6;
+  --purple:#5B21B6;
+  --purple-light:#EDE9FE;
+  --r:10px;--rlg:16px;--rxl:24px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+  --shadow-md:0 2px 8px rgba(0,0,0,.08),0 8px 32px rgba(0,0,0,.08);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',-apple-system,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--cream);
+  color:var(--charcoal);
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.6;
+}
+
+/* ─── HERO HEADER ─── */
+.hero{
+  background:var(--charcoal);
+  padding:48px 24px 0;
+  overflow:hidden;
+  position:relative;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 60% 0%,#2D4A3E 0%,transparent 70%),
+             radial-gradient(ellipse 50% 80% at 90% 80%,#1a2e4a 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{max-width:840px;margin:0 auto;position:relative;z-index:1;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:40px;padding:5px 14px;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);
+  margin-bottom:20px;
+}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:#14B8A6;display:inline-block;}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(32px,5vw,52px);font-weight:700;
+  color:#fff;line-height:1.1;margin-bottom:14px;letter-spacing:-.02em;
+}
+.hero h1 em{color:#14B8A6;font-style:normal;}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.55);max-width:480px;line-height:1.6;margin-bottom:36px;font-weight:300;}
+.hero-stats{
+  display:flex;gap:0;border-top:1px solid rgba(255,255,255,.08);
+  margin-top:8px;
+}
+.hero-stat{
+  flex:1;padding:20px 24px;border-right:1px solid rgba(255,255,255,.08);
+}
+.hero-stat:last-child{border-right:none;}
+.hero-stat-n{font-family:var(--serif);font-size:26px;font-weight:700;color:#fff;line-height:1;}
+.hero-stat-l{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;font-weight:400;}
+@media(max-width:560px){
+  .hero-stats{flex-wrap:wrap;}
+  .hero-stat{flex:1 1 50%;border-right:none;border-bottom:1px solid rgba(255,255,255,.08);padding:16px 20px;}
+  .hero-stat:last-child,.hero-stat:nth-child(2){border-bottom:none;}
+}
+
+/* ─── MAIN LAYOUT ─── */
+.main{max-width:840px;margin:0 auto;padding:36px 20px 60px;}
+
+/* ─── PROGRESS ─── */
+.progress-wrap{
+  background:var(--warm-white);border:1px solid var(--border);
+  border-radius:var(--rxl);padding:20px 24px;
+  margin-bottom:28px;
+  box-shadow:var(--shadow);
+}
+.progress-label{
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+.pbar{display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
+.pd{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:600;cursor:pointer;
+  transition:all .22s cubic-bezier(.4,0,.2,1);
+  border:1.5px solid var(--border2);
+  background:transparent;color:var(--muted);
+  flex-shrink:0;font-family:var(--sans);
+}
+.pd:hover{border-color:var(--teal);color:var(--teal);transform:scale(1.1);}
+.pd.active{background:var(--charcoal);color:#fff;border-color:var(--charcoal);transform:scale(1.08);}
+.pd.done{background:var(--teal);color:#fff;border-color:var(--teal);}
+.pl{flex:1;min-width:6px;max-width:20px;height:2px;background:var(--border);border-radius:2px;transition:background .3s;}
+.pl.done{background:var(--teal);}
+.progress-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;}
+.progress-text{font-size:13px;color:var(--muted);}
+.progress-pct{font-size:13px;font-weight:600;color:var(--teal);}
+
+/* ─── SLIDE CARD ─── */
+.slide-card{
+  background:var(--warm-white);border:1px solid var(--border);
+  border-radius:var(--rxl);overflow:hidden;
+  box-shadow:var(--shadow-md);
+  display:none;
+  animation:slideIn .35s cubic-bezier(.4,0,.2,1);
+}
+.slide-card.active{display:block;}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Slide header band */
+.slide-band{
+  padding:28px 32px 24px;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.slide-band::after{
+  content:'';position:absolute;right:-40px;top:-40px;
+  width:180px;height:180px;border-radius:50%;
+  opacity:.06;
+}
+.slide-step-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:12px;
+  padding:4px 12px;border-radius:40px;
+}
+.slide-icon-row{display:flex;align-items:flex-start;gap:16px;}
+.slide-icon-box{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  border:1.5px solid rgba(0,0,0,.06);
+}
+.slide-icon-box svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.slide-title{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;color:var(--charcoal);line-height:1.2;margin-bottom:6px;}
+.slide-sub{font-size:14px;color:var(--mid);line-height:1.5;font-weight:300;}
+
+/* Slide body */
+.slide-body{padding:28px 32px;}
+@media(max-width:600px){
+  .slide-band,.slide-body{padding-left:20px;padding-right:20px;}
+}
+
+/* ─── CONTENT COMPONENTS ─── */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px;}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px;}
+
+.card{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:var(--rlg);padding:16px 18px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.card:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.card-label{
+  font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:5px;
+}
+.card-label svg{width:13px;height:13px;flex-shrink:0;opacity:.7;}
+.card-val{font-size:14px;font-weight:500;color:var(--charcoal);line-height:1.5;}
+.card-val.sm{font-size:13px;font-weight:400;color:var(--mid);line-height:1.65;}
+
+/* Alert boxes */
+.box{border-radius:var(--r);padding:14px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;}
+.box svg{width:16px;height:16px;flex-shrink:0;margin-top:1px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.box p{font-size:13px;line-height:1.65;}
+.box-info{background:var(--blue-light);border:1px solid #BFDBFE;}
+.box-info svg,.box-info p{color:var(--blue);}
+.box-warn{background:var(--amber-light);border:1px solid #FDE68A;}
+.box-warn svg,.box-warn p{color:var(--amber);}
+.box-succ{background:var(--green-light);border:1px solid #BBF7D0;}
+.box-succ svg,.box-succ p{color:var(--green);}
+.box-teal{background:var(--teal-light);border:1px solid #99F6E4;}
+.box-teal svg,.box-teal p{color:var(--teal);}
+
+/* Checklist */
+.cl{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.cl li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--mid);line-height:1.55;}
+.cl-check{width:18px;height:18px;border-radius:50%;background:var(--teal-light);border:1px solid #99F6E4;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.cl-check svg{width:10px;height:10px;stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* Timeline */
+.tl{display:flex;flex-direction:column;gap:0;margin-bottom:16px;}
+.tli{display:flex;gap:14px;align-items:flex-start;}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:32px;}
+.tl-dot{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  border:1.5px solid var(--border2);
+}
+.tl-dot svg{width:14px;height:14px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.tl-line{width:1.5px;flex:1;min-height:14px;background:var(--border);margin:4px 0;}
+.tl-content{padding:4px 0 18px;}
+.tl-title{font-size:14px;font-weight:600;color:var(--charcoal);margin-bottom:3px;}
+.tl-desc{font-size:13px;color:var(--mid);line-height:1.6;}
+
+/* Loan cards */
+.lcard{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:var(--rlg);padding:16px 18px;margin-bottom:10px;
+  transition:box-shadow .2s;
+}
+.lcard:hover{box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.lcard.featured{border:2px solid var(--teal);background:linear-gradient(135deg,rgba(204,251,241,.3) 0%,var(--warm-white) 60%);}
+.lhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px;}
+.lname{font-size:15px;font-weight:600;color:var(--charcoal);}
+.lrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:5px 0;border-top:1px solid var(--border);font-size:13px;}
+.lk{color:var(--muted);flex-shrink:0;}
+.lv{color:var(--charcoal);font-weight:500;text-align:right;max-width:60%;}
+
+/* Badges */
+.bdg{display:inline-flex;align-items:center;padding:3px 10px;border-radius:40px;font-size:11px;font-weight:600;letter-spacing:.03em;}
+.bdg.tl{background:var(--teal-light);color:var(--teal);}
+.bdg.am{background:var(--amber-light);color:var(--amber);}
+.bdg.bl{background:var(--blue-light);color:var(--blue);}
+.bdg.gn{background:var(--green-light);color:var(--green);}
+.bdg.rd{background:var(--rose-light);color:var(--rose);}
+.bdg.pp{background:var(--purple-light);color:var(--purple);}
+
+/* KV rows */
+.kv-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:6px 0;border-top:1px solid var(--border);font-size:13px;}
+.kv-k{color:var(--muted);}
+.kv-v{font-weight:500;color:var(--charcoal);text-align:right;max-width:58%;}
+.kv-v.strong{font-weight:700;color:var(--teal);}
+
+/* Stat mini-grid */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px;}
+.stat-box{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;text-align:center;}
+.stat-n{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--charcoal);line-height:1;}
+.stat-l{font-size:11px;color:var(--muted);margin-top:4px;font-weight:400;}
+
+/* City grid */
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:16px;}
+.city-pill{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--cream);border:1px solid var(--border);border-radius:var(--r);
+  padding:10px 14px;font-size:13px;
+  transition:border-color .2s;
+}
+.city-pill:hover{border-color:var(--teal-mid);}
+.city-name{color:var(--mid);font-weight:400;}
+.city-price{font-weight:600;color:var(--charcoal);}
+
+/* Section divider label */
+.sec-label{
+  font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+
+/* ─── NAV ─── */
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;border-top:1px solid var(--border);
+  background:var(--cream);
+}
+@media(max-width:600px){.nav-bar{padding:16px 20px;}}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:var(--r);
+  border:1.5px solid var(--border2);background:transparent;
+  cursor:pointer;font-size:13px;font-weight:500;color:var(--charcoal);
+  transition:all .18s;font-family:var(--sans);
+  text-decoration:none;
+}
+.nav-btn:hover{background:var(--cream);border-color:var(--charcoal);}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none;}
+.nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.nav-btn.pri{background:var(--charcoal);color:#fff;border-color:var(--charcoal);}
+.nav-btn.pri:hover{background:#2C2926;border-color:#2C2926;}
+.nav-ctr{font-size:12px;color:var(--muted);text-align:center;line-height:1.4;}
+.nav-ctr strong{display:block;font-size:14px;font-weight:600;color:var(--charcoal);}
+
+/* ─── FOOTER ─── */
+.footer{
+  max-width:840px;margin:0 auto;padding:0 20px 40px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+.footer-note{font-size:12px;color:var(--muted);}
+.footer-brand{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+.footer-brand span{
+  width:20px;height:20px;border-radius:6px;background:var(--charcoal);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.footer-brand span svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:480px){
+  .hero{padding:32px 16px 0;}
+  .hero h1{font-size:28px;}
+  .hero-stat{padding:14px 16px;}
+  .hero-stat-n{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span></span>Your complete resource</div>
+    <h1>Buying a Home in<br><em>Tennessee</em></h1>
+    <p class="hero-sub">A step-by-step guide covering every stage of the purchase process — from financial prep to closing day.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-n">12</div><div class="hero-stat-l">Guided steps</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">6</div><div class="hero-stat-l">Loan programs</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">0.56%</div><div class="hero-stat-l">Avg. TN property tax</div></div>
+      <div class="hero-stat"><div class="hero-stat-n">$0</div><div class="hero-stat-l">State income tax</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">Your progress</div>
+    <div class="pbar" id="pb"></div>
+    <div class="progress-footer">
+      <span class="progress-text" id="prog-text">Step 1 of 12</span>
+      <span class="progress-pct" id="prog-pct">8% complete</span>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="slides"></div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-note">For informational purposes only. Consult a licensed real estate professional and lender for personalized advice.</div>
+  <div class="footer-brand"><span><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>TN Home Buying Guide</div>
+</div>
+
+<script>
+// ── SVG ICON LIBRARY ──────────────────────────────────────────────
+const I={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  dollar:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  bank:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7 12 2"/></svg>',
+  filecheck:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  trending:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
+  homecheck:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 14l2 2 4-4"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 21 12 17 16 21"/><line x1="12" y1="17" x2="12" y2="12"/><path d="M7 4H4a2 2 0 0 0-2 2v1a5 5 0 0 0 5 5h1"/><path d="M17 4h3a2 2 0 0 1 2 2v1a5 5 0 0 1-5 5h-1"/><rect x="7" y="2" width="10" height="10" rx="1"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  arrowL:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+  arrowR:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  users2:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+  cert:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
+  clipboard:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>',
+  scale:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M3 6l9-3 9 3"/><path d="M6 12c0 1.66 1.34 3 3 3s3-1.34 3-3L9 6 6 12zM15 12c0 1.66 1.34 3 3 3s3-1.34 3-3L18 6l-3 6z"/></svg>',
+  srch2:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  droplet:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  arrowr2:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  building:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M8 10h.01M16 10h.01M12 10h.01M8 14h.01M16 14h.01M12 14h.01"/></svg>',
+  walk:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M19 10l-7-2-7 2M5 22l2-7h10l2 7"/></svg>',
+  receipt:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v22l3-3 2 3 3-3 3 3 2-3 3 3V2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="13" y2="15"/></svg>',
+  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+};
+
+// ── HELPERS ──────────────────────────────────────────────────────
+function si(k,color='currentColor'){
+  return I[k]?I[k].replace(/stroke-width/,'stroke="'+color+'" stroke-width'):'';
+}
+function box(type,text){
+  const map={info:['box-info',I.info],warn:['box-warn',I.alert],succ:['box-succ',I.pin],teal:['box-teal',I.bulb]};
+  const [cls,ico]=map[type]||map.info;
+  return `<div class="box ${cls}">${ico}<p>${text}</p></div>`;
+}
+function chk(t){return `<li><div class="cl-check">${I.check}</div><span>${t}</span></li>`;}
+function tli(iconKey,dotBg,dotColor,title,desc,last=false){
+  return `<div class="tli">
+    <div class="tl-dot-col">
+      <div class="tl-dot" style="background:${dotBg};border-color:${dotBg}">${si(iconKey,dotColor)}</div>
+      ${last?'':'<div class="tl-line"></div>'}
+    </div>
+    <div class="tl-content"><div class="tl-title">${title}</div><div class="tl-desc">${desc}</div></div>
+  </div>`;
+}
+function kv(k,v,strong=false){return `<div class="kv-row"><span class="kv-k">${k}</span><span class="kv-v${strong?' strong':''}">${v}</span></div>`;}
+
+// ── SLIDE DATA ───────────────────────────────────────────────────
+const SLIDES=[
+{
+  icon:'home',ibg:'#E6F1FB',ic:'#1D4ED8',tag:'Step 1',tagCls:'bl',
+  title:'Are you ready to buy?',sub:'Assess your financial health before starting the journey.',
+  body:`
+<div class="grid2">
+  <div class="card"><div class="card-label">Credit score</div><div class="card-val">620–850<br><small style="font-weight:400;color:var(--mid);font-size:12px">740+ unlocks best mortgage rates</small></div></div>
+  <div class="card"><div class="card-label">Down payment</div><div class="card-val">3%–20%+<br><small style="font-weight:400;color:var(--mid);font-size:12px">20% eliminates monthly PMI</small></div></div>
+  <div class="card"><div class="card-label">Debt-to-income ratio</div><div class="card-val">Below 43%<br><small style="font-weight:400;color:var(--mid);font-size:12px">36% or less is ideal</small></div></div>
+  <div class="card"><div class="card-label">Emergency fund</div><div class="card-val">3–6 months<br><small style="font-weight:400;color:var(--mid);font-size:12px">Separate from your down payment</small></div></div>
+</div>
+${box('succ','Tennessee has no state income tax — one of only 9 states. Property taxes average just 0.56%, among the lowest in the U.S., which significantly lowers your monthly carrying costs.')}
+<ul class="cl">
+${chk('Stable employment for at least 2 years')}
+${chk('Plan to stay in the home 3–5+ years')}
+${chk('Budget 1–2% of home value per year for maintenance')}
+${chk('Pull free credit reports at AnnualCreditReport.com and dispute any errors first')}
+</ul>`
+},
+{
+  icon:'dollar',ibg:'#DCFCE7',ic:'#166534',tag:'Step 2',tagCls:'gn',
+  title:'Set your budget',sub:'Know exactly what you can afford before browsing listings.',
+  body:`
+<div class="stat-grid">
+  <div class="stat-box"><div class="stat-n">2–3×</div><div class="stat-l">Annual gross income price guide</div></div>
+  <div class="stat-box"><div class="stat-n">28%</div><div class="stat-l">Max housing-to-income ratio</div></div>
+  <div class="stat-box"><div class="stat-n">2–5%</div><div class="stat-l">Estimated closing costs</div></div>
+</div>
+<div class="sec-label">Tennessee median home prices by market</div>
+<div class="city-grid">
+  ${[['Nashville','~$430K'],['Knoxville','~$310K'],['Chattanooga','~$295K'],['Memphis','~$185K'],['Murfreesboro','~$390K'],['Clarksville','~$270K']].map(([c,p])=>`<div class="city-pill"><span class="city-name">${c}</span><span class="city-price">${p}</span></div>`).join('')}
+</div>
+<div class="card" style="margin-bottom:16px">
+  <div class="card-label">Hidden costs to budget for</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0">
+    ${[['Property taxes','0.5–2.5% of value/yr'],['Homeowner\'s insurance','~$1,200–2,000/yr'],['HOA fees','$0–$800+/mo'],['PMI (if &lt;20% down)','0.5–1.5% of loan/yr'],['Utilities','$200–$500+/mo'],['Maintenance','1–2% of home value/yr']].map(([k,v])=>kv(k,v)).join('')}
+  </div>
+</div>
+${box('teal','A lender\'s maximum approval amount is not your budget — borrow what you\'re comfortable repaying. Always model different scenarios using an online mortgage calculator.')}`
+},
+{
+  icon:'bank',ibg:'#FEF3C7',ic:'#92400E',tag:'Step 3',tagCls:'am',
+  title:'Loan options in Tennessee',sub:'Six programs available to TN buyers — choose what fits your situation.',
+  body:`
+<div class="lcard featured">
+  <div class="lhdr"><span class="lname">Conventional loan</span><span class="bdg bl">Most common</span></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.6">Not government-backed. Best for strong credit and 5–20%+ down. Conforming loans stay under $766,550 in most TN counties.</p>
+  ${kv('Min. credit score','620 (740+ for best rates)')}${kv('Down payment','3%–20%+')}${kv('PMI','Required if <20% down — cancelable at 20% equity')}${kv('Best for','Strong credit, stable income, larger down payment')}
+</div>
+<div class="lcard">
+  <div class="lhdr"><span class="lname">FHA loan</span><span class="bdg gn">Low down payment</span></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.6">FHA-backed, popular with first-time buyers. No income limit in TN. Mortgage insurance (MIP) required for life of loan unless 10%+ down.</p>
+  ${kv('Min. credit score','580 for 3.5% down; 500 for 10% down')}${kv('Down payment','3.5% with 580+ score')}${kv('MIP','1.75% upfront + 0.55–1.05%/yr')}${kv('Best for','First-time buyers, lower credit, smaller down payment')}
+</div>
+<div class="lcard">
+  <div class="lhdr"><span class="lname">VA loan</span><span class="bdg pp">Veterans &amp; military</span></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.6">VA-backed, no down payment, no PMI, competitive rates. Large military community in TN — Fort Campbell, Arnold AFB. Requires Certificate of Eligibility.</p>
+  ${kv('Min. credit score','No VA minimum; lenders typically 620+')}${kv('Down payment','$0 required')}${kv('Funding fee','1.25–3.3% (waived at 10%+ disability rating)')}${kv('Best for','Eligible veterans, active duty, surviving spouses')}
+</div>
+<div class="lcard">
+  <div class="lhdr"><span class="lname">USDA loan</span><span class="bdg gn">Rural &amp; suburban TN</span></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.6">USDA-backed with no down payment. Covers large portions of TN outside major metros — areas near Knoxville, Cookeville, Jackson, Tri-Cities.</p>
+  ${kv('Min. credit score','640 recommended')}${kv('Down payment','$0 required')}${kv('Income limit','≤115% of area median income')}${kv('Guarantee fee','1% upfront + 0.35%/yr')}
+</div>
+<div class="lcard">
+  <div class="lhdr"><span class="lname">THDA Great Choice</span><span class="bdg tl">Tennessee state program</span></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.6">Tennessee Housing Development Agency program with below-market 30-yr fixed rates. Pair with Great Choice Plus for up to 6% down payment assistance as a grant.</p>
+  ${kv('Min. credit score','640')}${kv('Income limit','$91K–$119K+ (varies by county)')}${kv('Purchase limit','$375,000 in most TN counties')}${kv('Down payment help','Up to 6% of loan as a grant')}
+</div>
+<div class="lcard">
+  <div class="lhdr"><span class="lname">Jumbo loan</span><span class="bdg am">High-value homes</span></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:8px;line-height:1.6">Loans above $766,550. More stringent qualification. Common in Nashville luxury markets — Brentwood, Franklin, Belle Meade.</p>
+  ${kv('Min. credit score','700–720 typically')}${kv('Down payment','10–20%+')}${kv('Reserves','6–12+ months of payments required')}
+</div>
+${box('teal','Shopping 3+ lenders is always worth it. A 0.25% rate difference on a $300,000 loan saves over $15,000 over a 30-year term.')}`
+},
+{
+  icon:'filecheck',ibg:'#CCFBF1',ic:'#0F766E',tag:'Step 4',tagCls:'tl',
+  title:'Get pre-approved',sub:'Pre-approval separates serious buyers from window shoppers.',
+  body:`
+${box('info','Pre-qualification is a rough estimate. Pre-approval requires documentation and a hard credit pull — it\'s what Tennessee sellers expect before accepting any offer.')}
+<div class="tl">
+${tli('users2','#CCFBF1','#0F766E','Choose 2–3 lenders','Compare banks, credit unions, mortgage brokers, and online lenders. Shopping multiple lenders within 45 days counts as one hard inquiry.')}
+${tli('file','#CCFBF1','#0F766E','Gather your documents','W-2s + tax returns (2 yrs), 30-day pay stubs, 2–3 months bank statements, photo ID, employer contact info, and divorce/support docs if applicable.')}
+${tli('send','#CCFBF1','#0F766E','Submit applications','Apply to each lender and provide the same documents. Each must issue a Loan Estimate within 3 business days — use these to compare side by side.')}
+${tli('cert','#CCFBF1','#0F766E','Receive pre-approval letter','States the approved loan amount and type. Valid 60–90 days. Refresh it if your search runs longer than expected.',true)}
+</div>
+${box('warn','Don\'t open new credit accounts, buy a car, change jobs, or make large deposits between pre-approval and closing — any of these can delay or kill your loan.')}`
+},
+{
+  icon:'users',ibg:'#FFE4E6',ic:'#9F1239',tag:'Step 5',tagCls:'rd',
+  title:'Find a Tennessee buyer\'s agent',sub:'A skilled local agent advocates for you at every stage.',
+  body:`
+<div class="grid2">
+  <div class="card"><div class="card-label">What a great agent does</div><div class="card-val sm">Brings local market expertise, surfaces listings early, writes competitive offers, and knows Tennessee contract law and disclosure requirements inside out.</div></div>
+  <div class="card"><div class="card-label">How to find the right one</div><div class="card-val sm">Ask for referrals, check the TN Association of Realtors directory, read Zillow/Realtor.com reviews, and interview at least 2–3 agents before committing.</div></div>
+</div>
+<ul class="cl">
+${chk('Full-time agent with recent closed sales in your target neighborhood')}
+${chk('Responds within hours — not days')}
+${chk('Fluent in TN disclosure requirements and standard contract forms')}
+${chk('Honest enough to point out problems, not just close the deal')}
+</ul>
+${box('warn','Since August 2024, you must sign a written buyer-agent agreement before touring homes. Review the compensation terms carefully and negotiate if needed.')}
+${box('teal','Interview question that reveals everything: "How many homes did you close in this zip code in the last 12 months?" Low volume in your target area is a red flag.')}`
+},
+{
+  icon:'search',ibg:'#DBEAFE',ic:'#1D4ED8',tag:'Step 6',tagCls:'bl',
+  title:'Search for homes',sub:'Know your priorities and research Tennessee-specific risks before you fall in love.',
+  body:`
+<div class="grid3">
+  <div class="card"><div style="margin-bottom:8px"><span class="bdg gn">Must-haves</span></div><div class="card-val sm">Location, school district, bedroom count, commute distance, flood zone status</div></div>
+  <div class="card"><div style="margin-bottom:8px"><span class="bdg bl">Nice-to-haves</span></div><div class="card-val sm">Yard size, updated kitchen, garage, walkability, neighborhood feel</div></div>
+  <div class="card"><div style="margin-bottom:8px"><span class="bdg rd">Dealbreakers</span></div><div class="card-val sm">Flood plain, major road noise, HOA restrictions you can't live with</div></div>
+</div>
+<div class="sec-label">Tennessee-specific due diligence</div>
+<div class="card" style="margin-bottom:16px">
+  ${[['Flood zones','FEMA maps + FloodFactor.com — TN rivers flood regularly'],['School ratings','Tennessee Report Card at tn.gov/education'],['Sinkholes','TN Geological Survey maps — especially Middle TN limestone'],['Property taxes','County assessor site — assessed at 25% of appraised value'],['Tornado risk','TN is in Tornado Alley — review historical storm data'],['Commute','Drive the route at actual rush hour, not midday']].map(([k,v])=>kv(k,v)).join('')}
+</div>
+${box('teal','Older Tennessee homes often have cast iron plumbing, knob-and-tube wiring, or unpermitted additions. Homes built before 1980 deserve extra scrutiny during inspection.')}`
+},
+{
+  icon:'edit',ibg:'#EDE9FE',ic:'#5B21B6',tag:'Step 7',tagCls:'pp',
+  title:'Make an offer',sub:'A competitive Tennessee offer is more than just a number.',
+  body:`
+<div class="tl">
+${tli('chart','#EDE9FE','#5B21B6','Research comparable sales','Your agent pulls recent comps to set a competitive price. In Nashville and Knoxville, expect to offer at or above asking in desirable neighborhoods.')}
+${tli('file','#EDE9FE','#5B21B6','Draft the offer','Includes price, earnest money (1–2% in TN), contingencies, included personal property, and your desired closing date.')}
+${tli('shield','#EDE9FE','#5B21B6','Include protective contingencies','Financing contingency, due diligence/inspection period (10–15 days), and appraisal contingency are all standard in Tennessee contracts.')}
+${tli('clock','#EDE9FE','#5B21B6','Seller responds within 24–72 hours','Expect acceptance, rejection, or a counteroffer. Be ready to move quickly in competitive markets.')}
+${tli('refresh','#EDE9FE','#5B21B6','Negotiate if needed','Counter on price, closing cost contributions, repair credits, or timeline — this is completely normal.',true)}
+</div>
+${box('warn','Waiving contingencies to win a bidding war is risky. If the appraisal comes in low or an inspection reveals major issues, you could forfeit your earnest money deposit.')}`
+},
+{
+  icon:'tool',ibg:'#FEF3C7',ic:'#92400E',tag:'Step 8',tagCls:'am',
+  title:'Inspection & due diligence',sub:'Tennessee\'s due diligence period is your single most powerful protection.',
+  body:`
+${box('info','Tennessee contracts include a due diligence period — typically 10–15 days — during which you can terminate for ANY reason and get your earnest money back. Use every single day.')}
+<div class="grid2">
+  <div class="card"><div class="card-label">Home inspection ($300–500)</div><div class="card-val sm">Covers structure, roof, HVAC, plumbing, electrical, foundation, windows, attic, crawl space. Always attend in person.</div></div>
+  <div class="card"><div class="card-label">Radon test ($100–200)</div><div class="card-val sm">Tennessee has elevated radon statewide. East TN — especially Knoxville — is particularly high risk. Test every home.</div></div>
+  <div class="card"><div class="card-label">Termite inspection ($75–150)</div><div class="card-val sm">TN's humid climate makes termite damage common. Most lenders require it. Ask for a Wood Infestation Report (WIR).</div></div>
+  <div class="card"><div class="card-label">Sewer scope ($100–200)</div><div class="card-val sm">Root intrusion and deteriorated cast iron pipes are common in TN homes built before the 1990s.</div></div>
+</div>
+<ul class="cl">
+${chk('Review the Tennessee Residential Property Disclosure — sellers must disclose known defects')}
+${chk('Confirm whether the property is in a 100-year or 500-year flood plain')}
+${chk('Pull permit history from the county building department')}
+${chk('Review HOA documents, financials, and meeting minutes if applicable')}
+</ul>`
+},
+{
+  icon:'trending',ibg:'#DCFCE7',ic:'#166534',tag:'Step 9',tagCls:'gn',
+  title:'Appraisal & underwriting',sub:'Your lender verifies the home\'s value and formally approves your loan.',
+  body:`
+<div class="tl">
+${tli('clipboard','#DCFCE7','#166534','Appraisal ordered','Your lender hires an independent appraiser (cost: $400–700, paid by you). They visit the home and compare it to recent comparable Tennessee sales.')}
+${tli('scale','#DCFCE7','#166534','Appraisal outcome','Value ≥ price: proceed normally. Value < price: renegotiate, cover the gap in cash, or walk away using your appraisal contingency.')}
+${tli('srch2','#DCFCE7','#166534','Underwriting review','The underwriter verifies your finances, employment, title report, and appraisal. Expect requests for additional documents or letters of explanation.')}
+${tli('cert','#DCFCE7','#166534','Clear to close (CTC)','Underwriter approves your loan file. You\'ll receive a Closing Disclosure at least 3 business days before closing — review every line carefully.',true)}
+</div>
+<div class="card">
+  <div class="card-label" style="margin-bottom:10px">Loan Estimate vs. Closing Disclosure — what to compare</div>
+  ${kv('Loan amount','Should match your approved amount exactly')}
+  ${kv('Interest rate','Verify it matches your rate lock confirmation')}
+  ${kv('Monthly payment','Principal + interest + escrow (taxes & insurance)')}
+  ${kv('Cash to close','Final wire amount due to title company')}
+  ${kv('Prepaid items','First-year insurance, prepaid interest, escrow setup')}
+</div>`
+},
+{
+  icon:'key',ibg:'#FFE4E6',ic:'#9F1239',tag:'Step 10',tagCls:'rd',
+  title:'Closing day',sub:'Tennessee closings are handled by title companies — here\'s exactly what to expect.',
+  body:`
+<div class="grid2">
+  <div class="card"><div class="card-label">Final walk-through</div><div class="card-val sm">The day before or morning of closing. Confirm agreed repairs are done, appliances work, seller's belongings are removed, and the home is in the same condition as your offer.</div></div>
+  <div class="card"><div class="card-label">Where closing happens</div><div class="card-val sm">A Tennessee title company or settlement agent handles closing. Sellers and buyers may sign simultaneously or at separate appointments.</div></div>
+</div>
+<div class="card" style="margin-bottom:12px">
+  <div class="card-label" style="margin-bottom:10px">What to bring to closing</div>
+  ${kv('Government-issued photo ID','Required for identity verification')}
+  ${kv('Wire transfer or certified check','Exact amount from Closing Disclosure — wire at least 24 hrs early')}
+  ${kv('Checkbook','For any small last-minute adjustments')}
+  ${kv('Homeowner\'s insurance binder','Coverage must start on the closing date')}
+  ${kv('Any outstanding lender docs','Whatever underwriting requested')}
+</div>
+<div class="card" style="margin-bottom:12px">
+  <div class="card-label" style="margin-bottom:10px">Tennessee buyer closing costs</div>
+  ${kv('Loan origination fee','0.5–1% of loan amount')}
+  ${kv('Title search & insurance','$700–1,500 (TN title rates are state-regulated)')}
+  ${kv('Recording fees','$50–100 (county register of deeds)')}
+  ${kv('Deed transfer tax','$0.37/$100 of price — seller typically pays in TN')}
+  ${kv('Prepaid interest','Depends on your closing date')}
+  ${kv('Escrow setup','2–3 months of taxes + insurance')}
+  ${kv('Total estimate','2–5% of purchase price',true)}
+</div>
+${box('warn','Wire fraud is rampant at closing. Always verify wiring instructions by calling the title company at a number you found yourself — never from an email link.')}`
+},
+{
+  icon:'homecheck',ibg:'#CCFBF1',ic:'#0F766E',tag:'Step 11',tagCls:'tl',
+  title:'After closing — first steps',sub:'You have the keys. These tasks can\'t wait.',
+  body:`
+<div class="tl">
+${tli('lock','#CCFBF1','#0F766E','Change all locks immediately','You don\'t know who has copies of the existing keys. Rekey or replace every exterior lock on day one.')}
+${tli('receipt','#CCFBF1','#0F766E','Apply for homestead exemption','Tennessee offers property tax relief for qualifying homeowners — seniors, disabled residents, veterans. File with your county assessor within 1 year of closing.')}
+${tli('droplet','#CCFBF1','#0F766E','Find water shutoff & breaker panel','Know where to cut power and water in an emergency. Walk every room and every utility connection.')}
+${tli('arrowr2','#CCFBF1','#0F766E','Update your address everywhere','Driver\'s license, bank accounts, employer, USPS mail forwarding, subscriptions, voter registration.')}
+${tli('tool','#CCFBF1','#0F766E','Set up annual maintenance schedule','HVAC filter, gutters, water heater flush, smoke/CO detector test. A calendar reminder each year prevents costly surprises.',true)}
+</div>
+${box('succ','Tennessee\'s property tax relief program for homeowners age 65+ or disabled with qualifying income can save hundreds of dollars annually. Apply at your county trustee\'s office.')}`
+},
+{
+  icon:'trophy',ibg:'#FEF3C7',ic:'#92400E',tag:'Step 12',tagCls:'am',
+  title:'Your complete Tennessee timeline',sub:'From financial prep to keys — here\'s the full picture.',
+  body:`
+<div class="tl">
+${tli('calendar','#FEF3C7','#92400E','Months 1–2: Prepare','Check and improve credit, build down payment savings, research loan programs (THDA, FHA, VA, USDA), and get pre-approved from 2–3 lenders.')}
+${tli('search','#FEF3C7','#92400E','Months 2–4: Search','Work with your buyer\'s agent, tour homes, and research neighborhoods. In Nashville and Knoxville, competition moves fast.')}
+${tli('edit','#FEF3C7','#92400E','Week 1 after finding a home: Offer','Submit your offer, negotiate, sign the purchase agreement. Earnest money (1–2% of price) is due immediately upon acceptance.')}
+${tli('tool','#FEF3C7','#92400E','Days 1–15: Due diligence','Home inspection, radon test, termite inspection, sewer scope. Negotiate repairs, price reduction, or credits based on findings.')}
+${tli('trending','#FEF3C7','#92400E','Days 15–40: Appraisal & underwriting','Lender orders appraisal, underwriter reviews your full loan file, you gather any additional requested documentation.')}
+${tli('key','#FEF3C7','#92400E','Days 40–45: Clear to close','Review Closing Disclosure 3 days before. Wire funds. Sign documents. Receive your keys!',true)}
+</div>
+${box('succ','You\'re ready! Visit thda.org for the latest Tennessee first-time buyer programs and down payment assistance updates from the Tennessee Housing Development Agency.')}`
+}
+];
+
+// ── RENDER ────────────────────────────────────────────────────────
+let cur = 0;
+
+function render() {
+  const pb    = document.getElementById('pb');
+  const sc    = document.getElementById('slides');
+  const pt    = document.getElementById('prog-text');
+  const pp    = document.getElementById('prog-pct');
+
+  pb.innerHTML = '';
+  sc.innerHTML = '';
+
+  SLIDES.forEach((s, i) => {
+    // progress dot
+    const dot = document.createElement('div');
+    dot.className = 'pd' + (i === cur ? ' active' : i < cur ? ' done' : '');
+    dot.textContent = i + 1;
+    dot.title = s.title;
+    dot.onclick = () => { cur = i; render(); scrollToSlide(); };
+    pb.appendChild(dot);
+    if (i < SLIDES.length - 1) {
+      const ln = document.createElement('div');
+      ln.className = 'pl' + (i < cur ? ' done' : '');
+      pb.appendChild(ln);
+    }
+
+    // slide
+    const slide = document.createElement('div');
+    slide.className = 'slide-card' + (i === cur ? ' active' : '');
+
+    const bandColors = {
+      bl:['#EFF6FF','#1D4ED8'], gn:['#F0FDF4','#166534'], am:['#FFFBEB','#92400E'],
+      tl:['#F0FDFA','#0F766E'], rd:['#FFF1F2','#9F1239'], pp:['#F5F3FF','#5B21B6']
+    };
+    const [bandBg, tagColor] = bandColors[s.tagCls] || bandColors.bl;
+    const iconSvg = I[s.icon] ? I[s.icon].replace(/<svg /, `<svg stroke="${s.ic}" `) : '';
+
+    slide.innerHTML = `
+      <div class="slide-band" style="background:${bandBg}">
+        <div class="slide-step-tag" style="background:rgba(255,255,255,.7);color:${tagColor};border:1px solid rgba(0,0,0,.06)">${s.tag} of 12</div>
+        <div class="slide-icon-row">
+          <div class="slide-icon-box" style="background:white">${iconSvg}</div>
+          <div>
+            <div class="slide-title">${s.title}</div>
+            <div class="slide-sub">${s.sub}</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-body">${s.body}</div>
+      <div class="nav-bar">
+        <button class="nav-btn" ${i===0?'disabled':''} onclick="go(-1)">${I.arrowL} Previous</button>
+        <div class="nav-ctr"><strong>${s.title}</strong>${s.tag} of 12</div>
+        <button class="nav-btn pri" ${i===SLIDES.length-1?'disabled':''} onclick="go(1)">Next ${I.arrowR}</button>
+      </div>`;
+    sc.appendChild(slide);
+  });
+
+  // progress footer
+  pt.textContent = `Step ${cur+1} of ${SLIDES.length} — ${SLIDES[cur].title}`;
+  pp.textContent = Math.round(((cur+1)/SLIDES.length)*100) + '% complete';
+}
+
+function scrollToSlide() {
+  const card = document.querySelector('.slide-card.active');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function go(d) {
+  cur = Math.max(0, Math.min(SLIDES.length - 1, cur + d));
+  render();
+  setTimeout(scrollToSlide, 40);
+}
+
+render();
+</script>
+</body>
+</html>
